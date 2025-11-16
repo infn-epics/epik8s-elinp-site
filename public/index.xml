@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SPARC Documentation on SPARC Site</title>
+    <link>http://localhost:1313/</link>
+    <description>Recent content in SPARC Documentation on SPARC Site</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 15 Nov 2025 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Control</title>
+      <link>http://localhost:1313/control/</link>
+      <pubDate>Sat, 15 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/control/</guid>
+      <description>&lt;h1 id=&#34;control&#34;&gt;Control&lt;/h1&gt;&#xA;&lt;p&gt;Control systems and interfaces.&lt;/p&gt;&#xA;&lt;h2 id=&#34;control-panel&#34;&gt;Control Panel&lt;/h2&gt;&#xA;&lt;p&gt;Access control features here.&lt;/p&gt;&#xA;&lt;p&gt;Add control-related content.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Documents</title>
+      <link>http://localhost:1313/documents/</link>
+      <pubDate>Sat, 15 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/documents/</guid>
+      <description>&lt;h1 id=&#34;documents&#34;&gt;Documents&lt;/h1&gt;&#xA;&lt;p&gt;Project documentation.&lt;/p&gt;&#xA;&lt;h2 id=&#34;available-documents&#34;&gt;Available Documents&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;link&#34;&gt;User Manual&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;link&#34;&gt;Technical Specs&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Add document links here.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Logbook Reports</title>
+      <link>http://localhost:1313/logbook-reports/</link>
+      <pubDate>Sat, 15 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/logbook-reports/</guid>
+      <description>&lt;h1 id=&#34;logbook-reports&#34;&gt;Logbook Reports&lt;/h1&gt;&#xA;&lt;p&gt;This page contains logbook reports for the SPARC project.&lt;/p&gt;&#xA;&lt;h2 id=&#34;recent-reports&#34;&gt;Recent Reports&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;link&#34;&gt;Report 1&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;link&#34;&gt;Report 2&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Add your logbook content here.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Program</title>
+      <link>http://localhost:1313/program/</link>
+      <pubDate>Sat, 15 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/program/</guid>
+      <description>&lt;h1 id=&#34;program&#34;&gt;Program&lt;/h1&gt;&#xA;&lt;p&gt;Program details for SPARC.&lt;/p&gt;&#xA;&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;&#xA;&lt;p&gt;Description of the program.&lt;/p&gt;&#xA;&lt;p&gt;Add program information here.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Status</title>
+      <link>http://localhost:1313/status/</link>
+      <pubDate>Sat, 15 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/status/</guid>
+      <description>&lt;h1 id=&#34;status&#34;&gt;Status&lt;/h1&gt;&#xA;&lt;p&gt;Current status of the SPARC project.&lt;/p&gt;&#xA;&lt;h2 id=&#34;system-status&#34;&gt;System Status&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;All systems operational.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Add status information here.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
