@@ -101,6 +101,10 @@ theme = "docsy"
     name = "Control"
     url = "/control/"
     weight = 60
+  [[menu.main]]
+    name = "Services"
+    url = "/services/"
+    weight = 65
   
   [[menu.main]]
     name = "Docs"

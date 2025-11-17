@@ -36,18 +36,68 @@ function makeUrlsClickable(text) {
 function loadIocList(valuesFile) {
     const content = fs.readFileSync(valuesFile, 'utf8');
     const values = yaml.parse(content);
-    return values.epicsConfiguration?.iocs?.map(ioc => ioc.name) || [];
+    return values.epicsConfiguration?.iocs || [];
+}
+
+/**
+ * Load services from values.yaml that have ingress enabled
+ */
+function loadServicesWithIngress(valuesFile) {
+    const content = fs.readFileSync(valuesFile, 'utf8');
+    const values = yaml.parse(content);
+    
+    const services = [];
+    const beamline = values.beamline || '';
+    const epik8namespace = values.epik8namespace || '';
+    
+    const epicsServices = values.epicsConfiguration?.services || {};
+    for (const [serviceName, serviceConfig] of Object.entries(epicsServices)) {
+        // Check if service has ingress enabled OR has a loadbalancer
+        if (serviceConfig.enable_ingress || serviceConfig.ingress?.enabled || serviceConfig.loadbalancer) {
+            // Determine the URL based on loadbalancer or standard URL format
+            let url;
+            if (serviceConfig.loadbalancer) {
+                url = `http://${serviceConfig.loadbalancer}`;
+            } else {
+                const beamline = values.beamline || '';
+                const epik8namespace = values.epik8namespace || '';
+                url = `http://${beamline}-${serviceName}.${epik8namespace}`;
+            }
+            
+            // Add path if specified
+            if (serviceConfig.path) {
+                url += serviceConfig.path;
+            }
+            
+            services.push({
+                name: serviceName,
+                config: serviceConfig,
+                url: url
+            });
+        }
+    }
+    
+    return services;
 }
 
 /**
  * Generate IOC documentation pages
  */
-function main(iocinfoDir, controlDir, valuesFile = null) {
+function main(iocinfoDir, controlDir, valuesFile = null, servicesDir = 'content/services') {
     // Load IOC list from values.yaml if provided
     let allowedIocs = null;
+    let iocConfigs = {};
+    let services = [];
     if (valuesFile) {
-        allowedIocs = loadIocList(valuesFile);
+        const iocsData = loadIocList(valuesFile);
+        allowedIocs = iocsData.map(ioc => ioc.name);
+        iocConfigs = iocsData.reduce((acc, ioc) => {
+            acc[ioc.name] = ioc;
+            return acc;
+        }, {});
+        services = loadServicesWithIngress(valuesFile);
         console.log(`Filtering to IOCs listed in ${valuesFile}: ${allowedIocs}`);
+        console.log(`Found ${services.length} services with ingress enabled`);
     }
     
     // Get all IOC directories
@@ -69,6 +119,12 @@ function main(iocinfoDir, controlDir, valuesFile = null) {
         const metadata = extractIocMetadata(startLog);
         const devgroup = metadata['IOC Device Group'] || 'other';
         const iocAsset = metadata['IOC Asset'] || '';
+        
+        // Get IOC description if available
+        let iocDesc = '';
+        if (iocConfigs[iocName] && iocConfigs[iocName].desc) {
+            iocDesc = iocConfigs[iocName].desc;
+        }
         
         // Read start.log
         let startLogContent = '';
@@ -153,12 +209,23 @@ ${pvlistContent}
 `;
         }
         
+        let descSection = '';
+        if (iocDesc) {
+            descSection = `
+## Description
+
+${iocDesc}
+
+`;
+        }
+        
         const mdContent = `---
 title: "${iocName}"
 linkTitle: "${iocName}"
 weight: 10
 devgroup: "${devgroup}"
 type: docs
+date: "${new Date().toISOString()}"
 ---
 
 ## Quick Navigation
@@ -170,7 +237,7 @@ ${navLinks.join('\n')}
 \`\`\`
 ${startLogContent}
 \`\`\`
-${yamlSection}${stcmdSection}${pvlistSection}
+${descSection}${yamlSection}${stcmdSection}${pvlistSection}
 `;
         
         // Ensure control directory exists
@@ -184,6 +251,58 @@ ${yamlSection}${stcmdSection}${pvlistSection}
         console.log(`Updated: ${mdPath} (PVs: ${pvCount})${assetInfo}`);
     }
 
+    // Generate documentation for services with ingress
+    for (const service of services) {
+        const serviceName = service.name;
+        const serviceUrl = service.url;
+        const serviceConfig = service.config;
+        
+        // Get service description if available
+        const serviceDesc = serviceConfig.desc || 'This is an EPICS service with ingress enabled.';
+        
+        // Determine if this is a loadbalancer-only service (no ingress)
+        const hasIngress = serviceConfig.enable_ingress || serviceConfig.ingress?.enabled;
+        const hasLoadbalancer = !!serviceConfig.loadbalancer;
+        
+        const mdPath = path.join(servicesDir, `${serviceName}.md`);
+        
+        // Format the connection info based on ingress availability
+        let connectionInfo;
+        if (hasLoadbalancer && !hasIngress) {
+            // Load balancer only - show IP address
+            connectionInfo = `**Connection IP:** ${serviceConfig.loadbalancer}`;
+        } else {
+            // Ingress enabled - show clickable URL
+            connectionInfo = `## Service URL
+
+[${serviceUrl}](${serviceUrl})`;
+        }
+        
+        const mdContent = `---
+title: "${serviceName}"
+linkTitle: "${serviceName}"
+weight: 10
+type: docs
+date: "${new Date().toISOString()}"
+---
+
+${connectionInfo}
+
+## Description
+
+${serviceDesc}
+`;
+        
+        // Ensure services directory exists
+        if (!fs.existsSync(servicesDir)) {
+            fs.mkdirSync(servicesDir, { recursive: true });
+        }
+        
+        fs.writeFileSync(mdPath, mdContent);
+        
+        console.log(`Updated: ${mdPath} (Service: ${serviceUrl})`);
+    }
+
     console.log('Done!');
 }
 
@@ -192,6 +311,7 @@ if (require.main === module) {
     const args = process.argv.slice(2);
     let iocinfoDir = 'static/iocinfo';
     let controlDir = 'content/control';
+    let servicesDir = 'content/services';
     let valuesFile = null;
     
     for (let i = 0; i < args.length; i++) {
@@ -200,6 +320,9 @@ if (require.main === module) {
             i++;
         } else if (args[i] === '--control-dir' && i + 1 < args.length) {
             controlDir = args[i + 1];
+            i++;
+        } else if (args[i] === '--services-dir' && i + 1 < args.length) {
+            servicesDir = args[i + 1];
             i++;
         } else if (args[i] === '--values-file' && i + 1 < args.length) {
             valuesFile = args[i + 1];
@@ -210,13 +333,14 @@ if (require.main === module) {
             console.log('Options:');
             console.log('  --iocinfo-dir <path>   Directory containing IOC information (default: static/iocinfo)');
             console.log('  --control-dir <path>   Output directory for control documentation (default: content/control)');
+            console.log('  --services-dir <path>  Output directory for services documentation (default: content/services)');
             console.log('  --values-file <path>   Path to values.yaml file to filter IOCs by epicsConfiguration.iocs list');
             console.log('  --help, -h             Show this help message');
             process.exit(0);
         }
     }
     
-    main(iocinfoDir, controlDir, valuesFile);
+    main(iocinfoDir, controlDir, valuesFile, servicesDir);
 }
 
 module.exports = { main, extractIocMetadata, makeUrlsClickable };
