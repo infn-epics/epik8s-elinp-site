@@ -1,6 +1,7 @@
 import os
 import re
 import argparse
+import yaml
 
 def extract_ioc_metadata(start_log_path):
     """Extract metadata from start.log file"""
@@ -18,11 +19,28 @@ def make_urls_clickable(text):
     url_pattern = r'(https?://[^\s]+)'
     return re.sub(url_pattern, r'[\1](\1)', text)
 
-def main(iocinfo_dir, control_dir):
+def load_ioc_list(values_file):
+    """Load the list of IOCs from values.yaml"""
+    with open(values_file, 'r') as f:
+        values = yaml.safe_load(f)
+    return [ioc['name'] for ioc in values.get('epicsConfiguration', {}).get('iocs', [])]
+
+def main(iocinfo_dir, control_dir, values_file=None):
     """Generate IOC documentation pages"""
+    # Load IOC list from values.yaml if provided
+    allowed_iocs = None
+    if values_file:
+        allowed_iocs = load_ioc_list(values_file)
+        print(f"Filtering to IOCs listed in {values_file}: {allowed_iocs}")
+    
     # Get all IOC directories
     ioc_dirs = [d for d in os.listdir(iocinfo_dir) 
                 if os.path.isdir(os.path.join(iocinfo_dir, d))]
+    
+    # Filter IOCs if list is provided
+    if allowed_iocs:
+        ioc_dirs = [ioc for ioc in ioc_dirs if ioc in allowed_iocs]
+        print(f"Processing {len(ioc_dirs)} IOCs: {ioc_dirs}")
 
     for ioc_name in ioc_dirs:
         ioc_path = os.path.join(iocinfo_dir, ioc_name)
@@ -142,6 +160,8 @@ if __name__ == "__main__":
                         help='Directory containing IOC information (default: static/iocinfo)')
     parser.add_argument('--control-dir', default='content/control',
                         help='Output directory for control documentation (default: content/control)')
+    parser.add_argument('--values-file', 
+                        help='Path to values.yaml file to filter IOCs by epicsConfiguration.iocs list')
     
     args = parser.parse_args()
-    main(args.iocinfo_dir, args.control_dir)
+    main(args.iocinfo_dir, args.control_dir, args.values_file)

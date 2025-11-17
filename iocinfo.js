@@ -2,6 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const yaml = require('yaml');
 
 /**
  * Extract metadata from start.log file
@@ -30,14 +31,37 @@ function makeUrlsClickable(text) {
 }
 
 /**
+ * Load the list of IOCs from values.yaml
+ */
+function loadIocList(valuesFile) {
+    const content = fs.readFileSync(valuesFile, 'utf8');
+    const values = yaml.parse(content);
+    return values.epicsConfiguration?.iocs?.map(ioc => ioc.name) || [];
+}
+
+/**
  * Generate IOC documentation pages
  */
-function main(iocinfoDir, controlDir) {
+function main(iocinfoDir, controlDir, valuesFile = null) {
+    // Load IOC list from values.yaml if provided
+    let allowedIocs = null;
+    if (valuesFile) {
+        allowedIocs = loadIocList(valuesFile);
+        console.log(`Filtering to IOCs listed in ${valuesFile}: ${allowedIocs}`);
+    }
+    
     // Get all IOC directories
     const iocDirs = fs.readdirSync(iocinfoDir)
         .filter(d => fs.statSync(path.join(iocinfoDir, d)).isDirectory());
+    
+    // Filter IOCs if list is provided
+    let filteredIocDirs = iocDirs;
+    if (allowedIocs) {
+        filteredIocDirs = iocDirs.filter(ioc => allowedIocs.includes(ioc));
+        console.log(`Processing ${filteredIocDirs.length} IOCs: ${filteredIocDirs}`);
+    }
 
-    for (const iocName of iocDirs) {
+    for (const iocName of filteredIocDirs) {
         const iocPath = path.join(iocinfoDir, iocName);
         const startLog = path.join(iocPath, 'start.log');
         
@@ -168,6 +192,7 @@ if (require.main === module) {
     const args = process.argv.slice(2);
     let iocinfoDir = 'static/iocinfo';
     let controlDir = 'content/control';
+    let valuesFile = null;
     
     for (let i = 0; i < args.length; i++) {
         if (args[i] === '--iocinfo-dir' && i + 1 < args.length) {
@@ -176,18 +201,22 @@ if (require.main === module) {
         } else if (args[i] === '--control-dir' && i + 1 < args.length) {
             controlDir = args[i + 1];
             i++;
+        } else if (args[i] === '--values-file' && i + 1 < args.length) {
+            valuesFile = args[i + 1];
+            i++;
         } else if (args[i] === '--help' || args[i] === '-h') {
             console.log('Usage: node iocinfo.js [options]');
             console.log('');
             console.log('Options:');
             console.log('  --iocinfo-dir <path>   Directory containing IOC information (default: static/iocinfo)');
             console.log('  --control-dir <path>   Output directory for control documentation (default: content/control)');
+            console.log('  --values-file <path>   Path to values.yaml file to filter IOCs by epicsConfiguration.iocs list');
             console.log('  --help, -h             Show this help message');
             process.exit(0);
         }
     }
     
-    main(iocinfoDir, controlDir);
+    main(iocinfoDir, controlDir, valuesFile);
 }
 
 module.exports = { main, extractIocMetadata, makeUrlsClickable };
