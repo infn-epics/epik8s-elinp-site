@@ -105,11 +105,6 @@ theme = "docsy"
     name = "Services"
     url = "/services/"
     weight = 65
-  
-  [[menu.main]]
-    name = "Docs"
-    url = "/docs/"
-    weight = 70
   [[menu.main]]
     name = "Blog"
     url = "/blog/"
