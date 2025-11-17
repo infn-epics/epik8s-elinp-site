@@ -5,4 +5,5 @@ linkTitle: "SPARC"
 
 Welcome to the SPARC site documentation.
 
-This site uses Hugo and the Docsy theme.
+
+![SPARC Layout](SPARClayout.jpg)
