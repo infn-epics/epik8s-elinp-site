@@ -1,0 +1,42 @@
+{{- $iocDir := "static/iocinfo" -}}
+{{- $iocMap := dict -}}
+
+{{- range readDir $iocDir -}}
+  {{- if .IsDir -}}
+    {{- $iocName := .Name -}}
+    {{- $logPath := printf "%s/%s/start.log" $iocDir $iocName -}}
+    
+    {{- if fileExists $logPath -}}
+      {{- $logContent := readFile $logPath -}}
+      {{- $devgroup := "other" -}}
+      
+      {{- range split $logContent "\n" -}}
+        {{- if strings.Contains . "IOC Device Group:" -}}
+          {{- $line := trim . " " -}}
+          {{- $parts := split $line ":" -}}
+          {{- if gt (len $parts) 1 -}}
+            {{- $devgroup = trim (index $parts 1) " " -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+      
+      {{- $groupList := index $iocMap $devgroup -}}
+      {{- if not $groupList -}}
+        {{- $groupList = slice -}}
+      {{- end -}}
+      {{- $groupList = $groupList | append $iocName -}}
+      {{- $iocMap = merge $iocMap (dict $devgroup $groupList) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+<h2>IOCs by Device Group</h2>
+{{- range $group, $iocs := $iocMap -}}
+<h3>{{ upper $group }}</h3>
+<ul>
+{{- range $iocs -}}
+<li><a href="/control/{{ . }}/">{{ . }}</a></li>
+{{- end -}}
+</ul>
+{{- end -}}
+

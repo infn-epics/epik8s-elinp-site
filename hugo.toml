@@ -1,4 +1,4 @@
-baseURL = 'https://example.org/'
+baseURL = '/'
 languageCode = 'en-us'
 title = 'SPARC Site'
 
@@ -26,6 +26,7 @@ theme = "docsy"
   navbar_logo_alt = "SPARC Logo"
   ul_show = 1
   show_banner = false
+  navbar_translucent_over_cover_disable = true
 
 [params.links]
   [[params.links.user]]
@@ -82,8 +83,9 @@ theme = "docsy"
     weight = 10
   [[menu.main]]
     name = "Logbook Reports"
-    url = "/logbook-reports/"
-    weight = 20
+    url = "/reports/"
+    weight = 40
+  
   [[menu.main]]
     name = "Status"
     url = "/status/"
@@ -100,6 +102,7 @@ theme = "docsy"
     name = "Control"
     url = "/control/"
     weight = 60
+  
   [[menu.main]]
     name = "Docs"
     url = "/docs/"
@@ -108,7 +111,4 @@ theme = "docsy"
     name = "Blog"
     url = "/blog/"
     weight = 80
-  [[menu.main]]
-    name = "Community"
-    url = "/community/"
-    weight = 90
+  

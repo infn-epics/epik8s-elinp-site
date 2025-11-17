@@ -1,0 +1,9 @@
+<ul>
+{{- range readDir "static/reports" -}}
+{{- if strings.HasSuffix .Name ".pdf" -}}
+<li><a href="/reports/{{ .Name }}">Report {{ .ModTime.Format "2006-01-02" }}</a></li>
+{{- else if eq .Name "report.html" -}}
+<li><a href="/reports/report.html">Full HTML Report</a></li>
+{{- end -}}
+{{- end -}}
+</ul>

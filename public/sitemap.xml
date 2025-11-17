@@ -2,28 +2,45 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://localhost:1313/control/</loc>
+    <loc>//localhost:1313/control/ac1bpm01/</loc>
+  </url><url>
+    <loc>//localhost:1313/control/ac2bpm01/</loc>
+  </url><url>
+    <loc>//localhost:1313/control/ac3bpm01/</loc>
+  </url><url>
+    <loc>//localhost:1313/control/accameras/</loc>
+  </url><url>
+    <loc>//localhost:1313/control/acguncameras/</loc>
+  </url><url>
+    <loc>//localhost:1313/control/bcmimport/</loc>
+  </url><url>
+    <loc>//localhost:1313/control/</loc>
+    <lastmod>2025-11-17T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>//localhost:1313/reports/</loc>
+    <lastmod>2025-11-17T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>//localhost:1313/reports/sample-report/</loc>
+    <lastmod>2025-11-17T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>//localhost:1313/</loc>
+    <lastmod>2025-11-17T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>//localhost:1313/documents/</loc>
     <lastmod>2025-11-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/documents/</loc>
+    <loc>//localhost:1313/program/</loc>
     <lastmod>2025-11-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/logbook-reports/</loc>
+    <loc>//localhost:1313/status/</loc>
     <lastmod>2025-11-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/program/</loc>
-    <lastmod>2025-11-15T00:00:00+00:00</lastmod>
+    <loc>//localhost:1313/reports/report/</loc>
   </url><url>
-    <loc>http://localhost:1313/</loc>
-    <lastmod>2025-11-15T00:00:00+00:00</lastmod>
+    <loc>//localhost:1313/categories/</loc>
   </url><url>
-    <loc>http://localhost:1313/status/</loc>
-    <lastmod>2025-11-15T00:00:00+00:00</lastmod>
+    <loc>//localhost:1313/en/</loc>
   </url><url>
-    <loc>http://localhost:1313/categories/</loc>
-  </url><url>
-    <loc>http://localhost:1313/en/</loc>
-  </url><url>
-    <loc>http://localhost:1313/tags/</loc>
+    <loc>//localhost:1313/tags/</loc>
   </url>
 </urlset>
