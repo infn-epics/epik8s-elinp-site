@@ -82,21 +82,20 @@ theme = "docsy"
     url = "/"
     weight = 10
   [[menu.main]]
-    name = "Logbook Reports"
-    url = "/reports/"
-    weight = 40
-  
-  [[menu.main]]
     name = "Status"
     url = "/status/"
-    weight = 30
+    weight = 20
   [[menu.main]]
     name = "Documents"
     url = "/documents/"
-    weight = 40
+    weight = 30
   [[menu.main]]
     name = "Program"
     url = "/program/"
+    weight = 40
+  [[menu.main]]
+    name = "Logbook Reports"
+    url = "/reports/"
     weight = 50
   [[menu.main]]
     name = "Control"

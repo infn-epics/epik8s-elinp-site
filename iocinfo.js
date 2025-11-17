@@ -134,6 +134,7 @@ title: "${iocName}"
 linkTitle: "${iocName}"
 weight: 10
 devgroup: "${devgroup}"
+type: docs
 ---
 
 ## Quick Navigation

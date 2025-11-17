@@ -2,6 +2,7 @@
 title: "Control System"
 date: 2025-11-17
 draft: false
+type: docs
 ---
 
 # SPARC Control System

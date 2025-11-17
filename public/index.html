@@ -7,10 +7,12 @@
 <style>
 nav.td-navbar {
   position: static !important;
+  z-index: 1000 !important;
 }
 
 header {
   position: static !important;
+  z-index: 1000 !important;
 }
 
 body {
@@ -19,6 +21,11 @@ body {
 
 .td-default .td-main {
   padding-top: 2rem !important;
+  z-index: 1 !important;
+}
+
+.td-content {
+  z-index: 1 !important;
 }
 </style>
 
@@ -40,10 +47,10 @@ body {
         <a class="nav-link" href="/documents/"><span>Documents</span></a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="/reports/"><span>Logbook Reports</span></a>
+        <a class="nav-link" href="/program/"><span>Program</span></a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="/program/"><span>Program</span></a>
+        <a class="nav-link" href="/reports/"><span>Logbook Reports</span></a>
       </li>
       <li class="nav-item">
         <a class="nav-link" href="/control/"><span>Control</span></a>

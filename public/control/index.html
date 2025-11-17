@@ -6,10 +6,12 @@
 <style>
 nav.td-navbar {
   position: static !important;
+  z-index: 1000 !important;
 }
 
 header {
   position: static !important;
+  z-index: 1000 !important;
 }
 
 body {
@@ -18,6 +20,11 @@ body {
 
 .td-default .td-main {
   padding-top: 2rem !important;
+  z-index: 1 !important;
+}
+
+.td-content {
+  z-index: 1 !important;
 }
 </style>
 
@@ -39,10 +46,10 @@ body {
         <a class="nav-link" href="/documents/"><span>Documents</span></a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="/reports/"><span>Logbook Reports</span></a>
+        <a class="nav-link" href="/program/"><span>Program</span></a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="/program/"><span>Program</span></a>
+        <a class="nav-link" href="/reports/"><span>Logbook Reports</span></a>
       </li>
       <li class="nav-item">
         <a class="nav-link" href="/control/"><span>Control</span></a>
@@ -64,9 +71,75 @@ body {
 </div>
 </nav>
     </header>
-    <div class="container-fluid td-default td-outer">
-      <main role="main" class="td-main">
-        <h1 id="sparc-control-system">SPARC Control System</h1>
+    <div class="container-fluid td-outer">
+      <div class="td-main">
+        <div class="row flex-xl-nowrap">
+          <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
+            <div id="td-sidebar-menu" class="td-sidebar__inner">
+  <form class="td-sidebar__search d-flex align-items-center">
+    <div class="td-search">
+  <div class="td-search__icon"></div>
+  <input type="search" class="td-search__input form-control td-search-input" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off">
+</div>
+    <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ms-3 fas fa-bars" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    </button>
+  </form>
+  <nav class="td-sidebar-nav collapse" id="td-section-nav">
+    <ul class="td-sidebar-nav__section pe-md-3 ul-0">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id="m-control-li">
+  <a href="/control/" class="align-left ps-0 active td-sidebar-link td-sidebar-link__section tree-root" id="m-control"><span class="td-sidebar-nav-active-item">Control System</span></a>
+  <ul class="ul-1">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-controlac1bpm01-li">
+  <a href="/control/ac1bpm01/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-controlac1bpm01"><span class="">ac1bpm01</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-controlac2bpm01-li">
+  <a href="/control/ac2bpm01/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-controlac2bpm01"><span class="">ac2bpm01</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-controlac3bpm01-li">
+  <a href="/control/ac3bpm01/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-controlac3bpm01"><span class="">ac3bpm01</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-controlaccameras-li">
+  <a href="/control/accameras/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-controlaccameras"><span class="">accameras</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-controlacguncameras-li">
+  <a href="/control/acguncameras/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-controlacguncameras"><span class="">acguncameras</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-controlbcmimport-li">
+  <a href="/control/bcmimport/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-controlbcmimport"><span class="">bcmimport</span></a>
+</li>
+  </ul>
+</li>
+    </ul>
+  </nav>
+</div>
+
+          </aside>
+          <aside class="d-none d-xl-block col-xl-2 td-sidebar-toc d-print-none">
+            <div class="td-page-meta ms-2 pb-1 pt-2 mb-0">
+<a href="https://github.com/google/docsy/tree/main/content/control/_index.md" class="td-page-meta--view td-page-meta__view" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines fa-fw"></i> View page source</a>
+  <a href="https://github.com/google/docsy/edit/main/content/control/_index.md" class="td-page-meta--edit td-page-meta__edit" target="_blank" rel="noopener"><i class="fa-solid fa-pen-to-square fa-fw"></i> Edit this page</a>
+  <a href="https://github.com/google/docsy/new/main/content/control?filename=change-me.md&amp;value=---%0Atitle%3A&#43;%22Long&#43;Page&#43;Title%22%0AlinkTitle%3A&#43;%22Short&#43;Nav&#43;Title%22%0Aweight%3A&#43;100%0Adescription%3A&#43;%3E-%0A&#43;&#43;&#43;&#43;&#43;Page&#43;description&#43;for&#43;heading&#43;and&#43;indexes.%0A---%0A%0A%23%23&#43;Heading%0A%0AEdit&#43;this&#43;template&#43;to&#43;create&#43;your&#43;new&#43;page.%0A%0A%2A&#43;Give&#43;it&#43;a&#43;good&#43;name%2C&#43;ending&#43;in&#43;%60.md%60&#43;-&#43;e.g.&#43;%60getting-started.md%60%0A%2A&#43;Edit&#43;the&#43;%22front&#43;matter%22&#43;section&#43;at&#43;the&#43;top&#43;of&#43;the&#43;page&#43;%28weight&#43;controls&#43;how&#43;its&#43;ordered&#43;amongst&#43;other&#43;pages&#43;in&#43;the&#43;same&#43;directory%3B&#43;lowest&#43;number&#43;first%29.%0A%2A&#43;Add&#43;a&#43;good&#43;commit&#43;message&#43;at&#43;the&#43;bottom&#43;of&#43;the&#43;page&#43;%28%3C80&#43;characters%3B&#43;use&#43;the&#43;extended&#43;description&#43;field&#43;for&#43;more&#43;detail%29.%0A%2A&#43;Create&#43;a&#43;new&#43;branch&#43;so&#43;you&#43;can&#43;preview&#43;your&#43;new&#43;file&#43;and&#43;request&#43;a&#43;review&#43;via&#43;Pull&#43;Request.%0A" class="td-page-meta--child td-page-meta__child" target="_blank" rel="noopener"><i class="fa-solid fa-pen-to-square fa-fw"></i> Create child page</a>
+  <a href="https://github.com/google/docsy/issues/new?title=Control%20System" class="td-page-meta--issue td-page-meta__issue" target="_blank" rel="noopener"><i class="fa-solid fa-list-check fa-fw"></i> Create documentation issue</a>
+  <a href="https://github.com/google/docsy/issues/new" class="td-page-meta--project td-page-meta__project-issue" target="_blank" rel="noopener"><i class="fa-solid fa-list-check fa-fw"></i> Create project issue</a>
+  
+</div>
+
+            
+            
+
+          </aside>
+          <main class="col-12 col-md-9 col-xl-8 ps-md-5" role="main">
+            
+  
+
+            <nav aria-label="breadcrumb" class="td-breadcrumbs td-breadcrumbs__single">
+  <ol class="breadcrumb">
+  <li class="breadcrumb-item active" aria-current="page">
+    Control System</li>
+  </ol>
+</nav>
+<div class="td-content">
+	<h1>Control System</h1>
+  
+	<header class="article-meta">
+		
+</header>
+	<h1 id="sparc-control-system">SPARC Control System</h1>
 <p>This section contains information about the EPICS IOCs (Input/Output Controllers) running in the SPARC facility.</p>
 <h2>IOCs by Device Group</h2><h3>BCM</h3>
 <ul><li><a href="/control/bcmimport/">bcmimport</a></li></ul><h3>CAM</h3>
@@ -74,7 +147,52 @@ body {
 <ul><li><a href="/control/ac1bpm01/">ac1bpm01</a></li><li><a href="/control/ac2bpm01/">ac2bpm01</a></li><li><a href="/control/ac3bpm01/">ac3bpm01</a></li></ul><h3>TEST</h3>
 <ul><li><a href="/control/acguncameras/">acguncameras</a></li></ul>
 
-      </main>
+	<div class="section-index">
+    
+    
+    <hr class="panel-line">
+        <div class="entry">
+                <h5>
+                    <a href="/control/ac1bpm01/">ac1bpm01</a>
+                </h5>
+                <p></p>
+            </div>
+        <div class="entry">
+                <h5>
+                    <a href="/control/ac2bpm01/">ac2bpm01</a>
+                </h5>
+                <p></p>
+            </div>
+        <div class="entry">
+                <h5>
+                    <a href="/control/ac3bpm01/">ac3bpm01</a>
+                </h5>
+                <p></p>
+            </div>
+        <div class="entry">
+                <h5>
+                    <a href="/control/accameras/">accameras</a>
+                </h5>
+                <p></p>
+            </div>
+        <div class="entry">
+                <h5>
+                    <a href="/control/acguncameras/">acguncameras</a>
+                </h5>
+                <p></p>
+            </div>
+        <div class="entry">
+                <h5>
+                    <a href="/control/bcmimport/">bcmimport</a>
+                </h5>
+                <p></p>
+            </div>
+        </div>
+</div>
+
+          </main>
+        </div>
+      </div>
       <footer class="td-footer row d-print-none">
   <div class="container-fluid">
     <div class="row mx-md-2">
