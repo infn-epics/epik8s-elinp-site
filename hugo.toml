@@ -10,10 +10,10 @@ theme = "docsy"
     disable = false
 
 [params]
-  copyright = "The Authors"
+  copyright = "EPIK8s andrea.michelotti@infn.it"
   privacy_policy = "https://policies.google.com/privacy"
-  github_repo = "https://github.com/google/docsy"
-  github_project_repo = "https://github.com/google/docsy"
+  github_repo = "https://baltig.infn.it/lnf-da-control/epik8s-sparc-site"
+  github_project_repo = "https://baltig.infn.it/lnf-da-control/epik8s-sparc-site"
   github_subdir = ""
   gcs_engine_id = "011217106833237091527:la2vtv2emlw"
   offlineSearch = false
@@ -30,15 +30,15 @@ theme = "docsy"
 
 [params.links]
   [[params.links.user]]
-    name = "GitHub"
-    url = "https://github.com/google/docsy"
-    icon = "fab fa-github"
+    name = "GitLab"
+    url = "https://baltig.infn.it/lnf-da-control/epik8s-sparc-site"
+    icon = "fab fa-gitlab"
     desc = "Development takes place here!"
   [[params.links.user]]
-    name = "Slack"
-    url = "https://example.org/slack"
+    name = "Matrix"
+    url = "https://matrix.to/#/!VdFQLtLnEJoxLBeizM:matrix.org?via=matrix.org"
     icon = "fab fa-slack"
-    desc = "Chat with other project developers"
+    desc = "Matrix Chat with other project developers"
 
 [params.mermaid]
   enable = true
