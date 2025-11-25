@@ -4,7 +4,7 @@
 {{- range readDir $iocDir -}}
   {{- if .IsDir -}}
     {{- $iocName := .Name -}}
-    {{- $logPath := printf "%s/start.log" $iocDir $iocName -}}
+    {{- $logPath := printf "%s/%s/start.log" $iocDir $iocName -}}
     
     {{- if fileExists $logPath -}}
       {{- $logContent := readFile $logPath -}}
