@@ -4,3 +4,6 @@
 [submodule "tools"]
 	path = tools
 	url = https://github.com/infn-epics/epik8s-doc-tools.git
+[submodule "content/control/epik8s-opi"]
+	path = content/control/epik8s-opi
+	url = https://github.com/infn-epics/epik8s-opi.git
