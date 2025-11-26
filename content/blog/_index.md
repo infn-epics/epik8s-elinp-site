@@ -2,9 +2,6 @@
 title: "Blog"
 linkTitle: "Blog"
 weight: 80
-menu:
-  main:
-    weight: 80
 ---
 
 Welcome to the SPARC Blog!

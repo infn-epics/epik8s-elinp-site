@@ -2,9 +2,6 @@
 title: "Services"
 linkTitle: "Services"
 weight: 10
-menu:
-  main:
-    weight: 65
 ---
 
 # EPICS Services
