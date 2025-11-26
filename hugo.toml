@@ -1,6 +1,6 @@
 baseURL = '/'
 languageCode = 'en-us'
-title = 'SPARC Site'
+title = 'EUAPS Site'
 
 theme = "docsy"
 
@@ -12,8 +12,8 @@ theme = "docsy"
 [params]
   copyright = "EPIK8s andrea.michelotti@infn.it"
   privacy_policy = "https://policies.google.com/privacy"
-  github_repo = "https://baltig.infn.it/lnf-da-control/epik8s-sparc-site"
-  github_project_repo = "https://baltig.infn.it/lnf-da-control/epik8s-sparc-site"
+  github_repo = "https://baltig.infn.it/lnf-da-control/epik8s-euaps-site"
+  github_project_repo = "https://baltig.infn.it/lnf-da-control/epik8s-euaps-site"
   github_subdir = ""
   gcs_engine_id = "011217106833237091527:la2vtv2emlw"
   offlineSearch = false
@@ -23,7 +23,7 @@ theme = "docsy"
 
 [params.ui]
   navbar_logo = true
-  navbar_logo_alt = "SPARC Logo"
+  navbar_logo_alt = "EUAPS Logo"
   ul_show = 1
   show_banner = false
   navbar_translucent_over_cover_disable = true
@@ -31,7 +31,7 @@ theme = "docsy"
 [params.links]
   [[params.links.user]]
     name = "GitLab"
-    url = "https://baltig.infn.it/lnf-da-control/epik8s-sparc-site"
+    url = "https://baltig.infn.it/lnf-da-control/epik8s-euaps-site"
     icon = "fab fa-gitlab"
     desc = "Development takes place here!"
   [[params.links.user]]
