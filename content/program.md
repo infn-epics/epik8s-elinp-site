@@ -8,7 +8,7 @@ type: docs
 
 # Program
 
-Program details for SPARC.
+Program details for ELI-NP.
 
 ## Overview
 

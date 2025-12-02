@@ -6,7 +6,7 @@ draft: false
 
 # Status
 
-Current status of the EUAPS project.
+Current status of the ELI-NP project.
 
 ## System Status
 

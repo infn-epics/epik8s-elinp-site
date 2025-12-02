@@ -1,13 +1,13 @@
 ---
-title: "Welcome to SPARC Blog"
+title: "Welcome to ELI-NP Blog"
 date: 2025-11-17T10:00:00+01:00
-description: "First blog post announcing the SPARC documentation site"
+description: "First blog post announcing the ELI-NP documentation site"
 tags: ["announcement", "sparc", "documentation"]
 ---
 
-# Welcome to the SPARC Control System Blog
+# Welcome to the ELI-NP Control System Blog
 
-This is the first blog post for the SPARC particle accelerator control system documentation site.
+This is the first blog post for the ELI-NP particle accelerator control system documentation site.
 
 ## What's New
 

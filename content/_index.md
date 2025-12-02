@@ -1,7 +1,7 @@
 ---
-title: "EUAPS Documentation"
-linkTitle: "SPARC"
+title: "ELI-NP Documentation"
+linkTitle: "ELI-NP"
 ---
 
-Welcome to the EUAPS site documentation.
+Welcome to the ELI-NP site documentation.
 

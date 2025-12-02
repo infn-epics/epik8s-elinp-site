@@ -5,8 +5,8 @@ draft: false
 type: docs
 ---
 
-# SPARC Control System
+# ELI-NP Control System
 
-This section contains information about the EPICS IOCs (Input/Output Controllers) running in the SPARC facility.
+This section contains information about the EPICS IOCs (Input/Output Controllers) running in the ELI-NP facility.
 
 {{< ioclist >}}

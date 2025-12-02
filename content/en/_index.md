@@ -1,9 +1,9 @@
 ---
-title: "SPARC Documentation"
-linkTitle: "SPARC"
+title: "ELI-NP Documentation"
+linkTitle: "ELI-NP"
 ---
 
-Welcome to the SPARC site documentation.
+Welcome to the ELI-NP site documentation.
 
 
-![SPARC Layout](SPARClayout.jpg)
+![ELI-NP Layout](SPARClayout.jpg)
